@@ -55,8 +55,6 @@ public class ReproductorGUI extends JFrame {
         JButton btnPause = new JButton("Pause");
         JButton btnStop = new JButton("Stop");
 
-        btnPlay.setBackground(new Color(210, 255, 210));
-        btnStop.setBackground(new Color(255, 210, 210));
 
         pControles.add(btnAdd); pControles.add(btnSelect); pControles.add(btnRemove);
         pControles.add(btnPlay); pControles.add(btnPause); pControles.add(btnStop);
@@ -114,7 +112,8 @@ public class ReproductorGUI extends JFrame {
                     int respuesta = JOptionPane.showConfirmDialog(this, "¿Deseas agregar una imagen de portada?", 
                             "Agregar Imagen", JOptionPane.YES_NO_OPTION);
 
-                    String rutaImagen = null;
+                    String rutaImagen = ""; 
+
                     if (respuesta == JOptionPane.YES_OPTION) {
                         JFileChooser fcImagen = new JFileChooser();
                         fcImagen.setDialogTitle("Selecciona la Imagen de Portada");
@@ -125,7 +124,8 @@ public class ReproductorGUI extends JFrame {
                         }
                     }
 
-                    gestor.agregar(new Cancion(n, a, g, rutaAudio)); 
+                    Cancion nuevaCancion = new Cancion(n, a, g, rutaAudio, rutaImagen);
+                    gestor.agregar(nuevaCancion); 
 
                     actualizarUI();
                     JOptionPane.showMessageDialog(this, "Canción agregada con éxito.");

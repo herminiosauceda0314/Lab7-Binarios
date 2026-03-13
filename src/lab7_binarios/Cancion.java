@@ -18,9 +18,10 @@ public class Cancion extends ItemAudio {
     
     private static MotorAudio motor = new MotorAudio();
     
-    public Cancion(String nombre, String artista, Genero genero, String ruta){
+    public Cancion(String nombre, String artista, Genero genero, String ruta, String rutaImagen) {
         super(nombre, artista, genero);
         this.ruta = ruta;
+        this.rutaImagen = rutaImagen;
     }
     
     @Override

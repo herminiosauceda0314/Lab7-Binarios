@@ -60,9 +60,13 @@ public class GestorArchivo {
                 for (int i = 0; i < Cancion.TAM_RUTA; i++) cRuta[i] = raf.readChar();
                 String ruta = new String(cRuta).trim();
 
+                char[] cRutaImg = new char[Cancion.TAM_RUTA];
+                for (int i = 0; i < Cancion.TAM_RUTA; i++) cRutaImg[i] = raf.readChar();
+                String rutaImagen = new String(cRutaImg).trim();
+
                 int gIndice = raf.readInt();
 
-                lista.add(new Cancion(nombre, artista, Genero.values()[gIndice], ruta));
+                lista.add(new Cancion(nombre, artista, Genero.values()[gIndice], ruta, rutaImagen));
             }
         }
         return lista;
@@ -88,7 +92,7 @@ public class GestorArchivo {
                 String ruta = new String(cRuta).trim();
 
                 int gIndice = raf.readInt();
-                return new Cancion(nombreLeido, artista, Genero.values()[gIndice], ruta);
+                return new Cancion(nombreLeido, artista, Genero.values()[gIndice], ruta, rutaImagen);
             }
 
             return buscarRecursivo(nombreBuscar, pos + Cancion.TAM_REGISTRO);
