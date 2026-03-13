@@ -22,7 +22,7 @@ public class GestorArchivo {
 
     public void agregar(Cancion c) throws IOException {
         try (RandomAccessFile raf = new RandomAccessFile(archivo, "rw")) {
-            raf.seek(archivo.length()); // Usar archivo.length() es más seguro
+            raf.seek(archivo.length());
 
             StringBuilder sbNombre = new StringBuilder(c.getNombre() == null ? "" : c.getNombre());
             sbNombre.setLength(Cancion.TAM_CHAR);
