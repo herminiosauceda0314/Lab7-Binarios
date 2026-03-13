@@ -83,6 +83,7 @@ public class GestorArchivo {
             String nombreLeido = new String(cNombre).trim();
 
             if (nombreLeido.equalsIgnoreCase(nombreBuscar.trim())) {
+
                 char[] cArtista = new char[Cancion.TAM_CHAR];
                 for (int i = 0; i < Cancion.TAM_CHAR; i++) cArtista[i] = raf.readChar();
                 String artista = new String(cArtista).trim();
@@ -91,7 +92,12 @@ public class GestorArchivo {
                 for (int i = 0; i < Cancion.TAM_RUTA; i++) cRuta[i] = raf.readChar();
                 String ruta = new String(cRuta).trim();
 
+                char[] cRutaImg = new char[Cancion.TAM_RUTA];
+                for (int i = 0; i < Cancion.TAM_RUTA; i++) cRutaImg[i] = raf.readChar();
+                String rutaImagen = new String(cRutaImg).trim();
+
                 int gIndice = raf.readInt();
+
                 return new Cancion(nombreLeido, artista, Genero.values()[gIndice], ruta, rutaImagen);
             }
 
