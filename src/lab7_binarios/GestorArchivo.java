@@ -22,7 +22,7 @@ public class GestorArchivo {
 
     public void agregar(Cancion c) throws IOException {
         try (RandomAccessFile raf = new RandomAccessFile(archivo, "rw")) {
-            raf.seek(raf.length());
+            raf.seek(archivo.length()); // Usar archivo.length() es más seguro
 
             StringBuilder sbNombre = new StringBuilder(c.getNombre() == null ? "" : c.getNombre());
             sbNombre.setLength(Cancion.TAM_CHAR);
@@ -35,6 +35,10 @@ public class GestorArchivo {
             StringBuilder sbRuta = new StringBuilder(c.getRuta() == null ? "" : c.getRuta());
             sbRuta.setLength(Cancion.TAM_RUTA);
             raf.writeChars(sbRuta.toString());
+
+            StringBuilder sbRutaImg = new StringBuilder(c.getRutaImagen() == null ? "" : c.getRutaImagen());
+            sbRutaImg.setLength(Cancion.TAM_RUTA);
+            raf.writeChars(sbRutaImg.toString());
 
             raf.writeInt(c.getGenero().ordinal());
         }
@@ -83,7 +87,6 @@ public class GestorArchivo {
             String nombreLeido = new String(cNombre).trim();
 
             if (nombreLeido.equalsIgnoreCase(nombreBuscar.trim())) {
-
                 char[] cArtista = new char[Cancion.TAM_CHAR];
                 for (int i = 0; i < Cancion.TAM_CHAR; i++) cArtista[i] = raf.readChar();
                 String artista = new String(cArtista).trim();
